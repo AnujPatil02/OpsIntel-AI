@@ -1,0 +1,60 @@
+# ============================================================
+# Factory Simulation Configuration
+# Change these values to regenerate a different-sized dataset
+# ============================================================
+
+simulation:
+  random_seed: 42
+  start_date: "2025-01-01"
+  num_days: 90
+
+factory_structure:
+  num_plants: 5
+  lines_per_plant: 3
+  machines_per_line: 8
+  shifts: ["A", "B", "C"]
+
+products:
+  num_skus: 20
+  cycle_time_min: 1.0      # fastest product cycle time (minutes/unit)
+  cycle_time_max: 2.5      # slowest product cycle time (minutes/unit)
+
+production:
+  planned_shift_minutes: 480      # 8-hour shift
+  downtime_mean_minutes: 30
+  downtime_std_minutes: 15
+  performance_factor_min: 0.75    # actual output rate vs ideal (fraction)
+  performance_factor_max: 0.98
+
+quality:
+  base_defect_rate_min: 0.01
+  base_defect_rate_max: 0.05
+
+downtime_reasons:
+  - "Planned Maintenance"
+  - "Unplanned Breakdown"
+  - "Changeover"
+  - "Material Shortage"
+  - "Quality Hold"
+  - "Operator Absence"
+
+# Underperforming plant injection — mirrors real-world scenario
+# where one plant lags the fleet (used for benchmarking demo)
+fault_injection:
+  underperforming_plant_id: 3
+  quality_penalty: 0.05           # added to defect rate for this plant
+
+suppliers:
+  num_suppliers: 5
+  names: ["Apex Components", "Vertex Materials", "Nova Fasteners", "Orion Precision", "Delta Supplies"]
+  lead_time_min_days: 2
+  lead_time_max_days: 10
+
+ot_security:
+  asset_types: ["PLC", "HMI", "SCADA", "CNC Controller", "Industrial Router"]
+  network_zone_weights: {"Isolated": 0.3, "OT-LAN": 0.4, "DMZ": 0.2, "Internet-Accessible": 0.1}
+  firmware_age_min_months: 0
+  firmware_age_max_months: 36
+
+output:
+  csv_path: "data_generator/factory_data.csv"

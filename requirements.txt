@@ -1,0 +1,62 @@
+# ============================================================
+# OpsIntel AI — Pinned dependencies for Python 3.11.9
+# Install: pip install -r requirements.txt
+# ============================================================
+
+# --- Core data processing ---
+numpy==1.26.4
+pandas==2.1.4
+pyyaml==6.0.1
+python-dotenv==1.0.1
+
+# --- Database ---
+sqlalchemy==2.0.29
+psycopg2-binary==2.9.9
+
+# --- API layer ---
+fastapi==0.110.2
+starlette==0.37.2
+uvicorn==0.29.0
+pydantic==2.7.0
+
+# --- Dashboard ---
+streamlit==1.50.0
+plotly==5.21.0
+streamlit-aggrid>=1.0.5
+
+# --- Machine Learning ---
+scikit-learn==1.4.2
+xgboost==2.0.3
+shap==0.45.0
+
+# --- Forecasting ---
+prophet==1.1.5
+statsmodels==0.14.1
+cmdstanpy==1.2.2
+
+# --- GenAI / PlantGPT ---
+langchain==0.1.16
+langchain-google-genai==1.0.3
+google-generativeai==0.5.2
+
+# --- Reporting ---
+reportlab==4.2.0
+
+# --- Alerting ---
+slack-sdk==3.27.1
+
+# --- Data validation ---
+pandera==0.18.3
+
+# --- MLOps ---
+mlflow==2.12.1
+
+# --- Testing ---
+pytest==8.1.1
+
+# --- Faker ---
+faker==24.9.0
+
+openpyxl>=3.1.0
+
+apscheduler

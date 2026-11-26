@@ -1,0 +1,25 @@
+/* ============================================================
+   PLOTLY CHART WRAPPER STYLING
+   The actual Plotly template (colors, fonts, gridlines) lives in
+   ui/theme.py's get_plotly_template() — this file only styles
+   the chart's HTML container / toolbar, which CSS can reach but
+   Plotly's own layout dict cannot.
+   ============================================================ */
+
+.js-plotly-plot .plotly .modebar {
+    background: transparent !important;
+}
+.js-plotly-plot .plotly .modebar-btn path {
+    fill: var(--text-secondary) !important;
+}
+.js-plotly-plot .plotly .modebar-btn:hover path {
+    fill: var(--text-primary) !important;
+}
+
+/* Chart container gets tier-2 card treatment when wrapped */
+.oi-chart-container {
+    background: var(--surface-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-card);
+    padding: var(--sp-16);
+}

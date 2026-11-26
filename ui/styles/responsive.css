@@ -1,0 +1,16 @@
+/* ============================================================
+   RESPONSIVE — desktop-first per §11 (1600px content max).
+   Streamlit's layout is fundamentally desktop-oriented; these
+   are best-effort breakpoints, not a guarantee of a polished
+   mobile experience, which Streamlit doesn't support well.
+   ============================================================ */
+
+@media (max-width: 1200px) {
+    :root { --outer-padding: 20px; --card-gap: 16px; }
+    .oi-kpi-large { font-size: 34px; }
+}
+@media (max-width: 900px) {
+    :root { --outer-padding: 12px; }
+    .oi-kpi-large { font-size: 28px; }
+    .oi-card-title { font-size: 16px; }
+}

@@ -1,0 +1,36 @@
+# ---------- Secrets ----------
+.env
+*.env
+!.env.example
+
+# ---------- Python ----------
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# ---------- MLflow ----------
+mlruns/
+mlartifacts/
+
+# ---------- Editor / OS ----------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ---------- Helper files ----------
+structure.txt
+
+# ---------- Generated data (rebuild with scripts) ----------
+data_generator/factory_data.csv
+ml_models/anomalies_detected.csv
+powerbi/csv_exports/
+
+# ---------- Logs / temp ----------
+*.log
+~$*
+pgdata/

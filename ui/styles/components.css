@@ -1,0 +1,142 @@
+/* ============================================================
+   Shared component library styling
+
+   Changes vs. previous version:
+     - Removed the duplicate :root{--accent-primary-button} block — moved
+       to tokens.css, the single place color tokens belong.
+     - .oi-hero-card was hardcoding border-radius: 20px, bypassing the
+       --radius-card token entirely (and exceeding even the old 18px
+       value) — the largest, most visible surface in the app was ignoring
+       the "avoid enormous rounded rectangles" fix. Now uses the token.
+     - Badge naming: cards.css defines .oi-badge.success/.danger/.neutral;
+       this file defined .oi-badge.healthy/.critical/.info — DIFFERENT
+       class names for overlapping concepts. Confirmed both naming
+       schemes are in active use in already-delivered Python (home_ui.py
+       uses healthy/critical, topbar.py's notification dialog uses
+       danger/neutral) — so rather than pick a winner and require a
+       Python rename pass right now, both are kept as explicit aliases
+       resolving to the same colors. The duplicate base .oi-badge{}
+       shape/padding rule (already defined once in cards.css) was removed
+       from here to stop redeclaring it.
+     - AgGrid font vars now reference --font-body / --fs-caption tokens
+       instead of repeating literal 'Inter'/13px.
+   ============================================================ */
+
+/* ---- Button variants ---- */
+.stButton button[kind="primary"] {
+    background: var(--accent-primary-button) !important;
+    border-color: var(--accent-primary-button) !important;
+    color: #0B0F14 !important;
+    font-weight: var(--fw-semibold) !important;
+}
+.stButton button[kind="primary"]:hover { filter: brightness(1.1); }
+
+/* Ghost / Danger — targeted via key-based class Streamlit adds to
+   st.container(key=...). Requires a reasonably recent Streamlit version;
+   if your version doesn't emit st-key-* classes, these two variants just
+   render as default secondary buttons. */
+div[class*="st-key-ghost_"] button {
+    background: transparent !important; border-color: transparent !important;
+    color: var(--text-secondary) !important; box-shadow: none !important;
+}
+div[class*="st-key-ghost_"] button:hover { background: var(--surface-hover) !important; }
+
+div[class*="st-key-danger_"] button {
+    background: rgba(255,59,59,0.10) !important; border-color: var(--danger) !important;
+    color: var(--danger) !important;
+}
+div[class*="st-key-danger_"] button:hover { background: rgba(255,59,59,0.18) !important; }
+
+/* ---- Badge aliases (base .oi-badge shape/padding + .success/.warning/
+   .danger/.ai/.neutral variants live in cards.css — these three are
+   additional names for the same states, both in real use across the app) ---- */
+.oi-badge.healthy  { background: rgba(0,196,140,0.12); color: var(--success); border: 1px solid rgba(0,196,140,0.3); }
+.oi-badge.critical { background: rgba(255,59,59,0.12); color: var(--danger); border: 1px solid rgba(255,59,59,0.3); }
+.oi-badge.info     { background: rgba(59,130,246,0.12); color: var(--info); border: 1px solid rgba(59,130,246,0.3); }
+
+/* ---- Card Type 1: Hero ---- */
+.oi-hero-card {
+    background: var(--surface-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-card);
+    padding: var(--sp-32);
+    min-height: 220px;
+    box-shadow: var(--shadow-3);
+    background-image:
+        radial-gradient(circle at 90% 10%, rgba(59,130,246,0.06), transparent 45%),
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: auto, 32px 32px, 32px 32px;
+}
+
+/* ---- Card Type 2: Analytics card header/footer (chart renders natively between) ---- */
+.oi-analytics-header {
+    background: var(--surface-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+    padding: var(--sp-16) var(--sp-16) var(--sp-12) var(--sp-16);
+    border-bottom: none;
+}
+.oi-analytics-footer {
+    background: var(--surface-primary);
+    border: 1px solid var(--border-color);
+    border-top: 1px solid var(--border-color);
+    border-radius: 0 0 var(--radius-card) var(--radius-card);
+    padding: var(--sp-8) var(--sp-16) var(--sp-12) var(--sp-16);
+    font-size: var(--fs-caption);
+    color: var(--text-secondary);
+    margin-top: -1px;
+}
+
+/* ---- Card Type 4: Information ---- */
+.oi-info-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-card);
+    padding: var(--sp-16);
+    font-size: var(--fs-caption);
+}
+
+/* ---- Card Type 5: AI Insight ---- */
+.oi-ai-card {
+    background: var(--surface-primary);
+    border: 1px solid rgba(139,92,246,0.3);
+    border-radius: var(--radius-card);
+    padding: var(--sp-24);
+}
+
+/* ---- Card Type 6: Alert ---- */
+.oi-alert-card {
+    background: var(--surface-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-input);
+    padding: var(--sp-12) var(--sp-16);
+    margin-bottom: var(--sp-8);
+}
+.oi-alert-card.critical { border-left: 3px solid var(--danger); }
+.oi-alert-card.warning  { border-left: 3px solid var(--warning); }
+.oi-alert-card.info     { border-left: 3px solid var(--info); }
+
+/* ---- Filter bar ---- */
+.oi-filter-bar {
+    display: flex; align-items: flex-end; gap: var(--sp-16);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-card);
+    padding: var(--sp-16);
+    margin-bottom: var(--sp-24);
+}
+.oi-filter-bar [data-testid="stSelectbox"] label,
+.oi-filter-bar [data-testid="stDateInput"] label { font-size: 11px !important; color: var(--text-secondary) !important; }
+
+/* ---- AgGrid dark theme alignment ---- */
+.ag-theme-alpine-dark {
+    --ag-background-color: var(--surface-primary);
+    --ag-header-background-color: var(--bg-secondary);
+    --ag-odd-row-background-color: rgba(255,255,255,0.02);
+    --ag-border-color: var(--border-color);
+    --ag-font-family: var(--font-body);
+    --ag-font-size: var(--fs-caption);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+}

@@ -1,0 +1,126 @@
+/* ============================================================
+   ELEVATION SYSTEM (§9 — mandatory 3-tier hierarchy)
+   ============================================================ */
+/* Some Streamlit versions wrap components.html() output in an extra
+   div[data-testid="stIFrame"] layer above the iframe itself, which can
+   carry its own default margin the [data-testid="element-container"]
+   rule above doesn't reach. Belt-and-suspenders fix for KPI card spacing. */
+div[data-testid="stIFrame"] {
+    margin-bottom: 0 !important;
+    line-height: 0;
+}
+/* ---- Tier 1: Hero — ONE per page maximum, no colored border ---- */
+.oi-tier-1 {
+    background: var(--surface-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-3);
+    padding: var(--sp-32);
+}
+
+/* ---- Tier 2: Operational — default for charts/KPIs/tables ---- */
+.oi-tier-2 {
+    background: var(--surface-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-1);
+    padding: var(--sp-16);
+    transition: box-shadow var(--dur-card-hover) var(--ease-standard);
+}
+.oi-tier-2:hover { box-shadow: var(--shadow-2); background: var(--surface-hover); }
+
+/* Module-accent left border — thin, per §10 One Accent Rule.
+   Only ONE module accent should be visible per viewport region;
+   don't stack tier-2-production next to tier-2-security in the
+   same row without a clear reason (e.g. a genuine cross-module page). */
+.oi-tier-2.accent-production { border-left: 2px solid var(--module-production); }
+.oi-tier-2.accent-oee        { border-left: 2px solid var(--module-oee); }
+.oi-tier-2.accent-quality    { border-left: 2px solid var(--module-quality); }
+.oi-tier-2.accent-energy     { border-left: 2px solid var(--module-energy); }
+.oi-tier-2.accent-supply     { border-left: 2px solid var(--module-supply); }
+.oi-tier-2.accent-security   { border-left: 2px solid var(--module-security); }
+.oi-tier-2.accent-ai         { border-left: 2px solid var(--module-ai); }
+.oi-tier-2.accent-success    { border-left: 2px solid var(--success); }
+.oi-tier-2.accent-warning    { border-left: 2px solid var(--warning); }
+.oi-tier-2.accent-danger     { border-left: 2px solid var(--danger); }
+.oi-tier-2.accent-info       { border-left: 2px solid var(--info); }
+/* ---- Tier 3: Context — no card, text + divider only ---- */
+.oi-tier-3 {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-16);
+    font-size: var(--fs-caption);
+    color: var(--text-secondary);
+    padding: var(--sp-8) 0;
+    border-bottom: 1px solid var(--border-color);
+}
+.oi-tier-3 b { color: var(--text-primary); font-weight: var(--fw-semibold); }
+.oi-tier-3 .sep { width: 1px; height: 12px; background: var(--border-color-strong); }
+
+/* ---- Card content helpers ---- */
+.oi-card-label {
+    font-size: var(--fs-caption);
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+.oi-card-title {
+    font-family: var(--font-heading);
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-semibold);
+    color: var(--text-primary);
+}
+.oi-card-subtitle {
+    font-size: var(--fs-caption);
+    color: var(--text-secondary);
+    margin-top: var(--sp-4);
+}
+
+/* ---- KPI value styles ---- */
+.oi-kpi-large { font-family: var(--font-mono); font-size: var(--fs-kpi-large); font-weight: var(--fw-bold); color: var(--text-primary); }
+.oi-kpi-small { font-family: var(--font-mono); font-size: var(--fs-kpi-small); font-weight: var(--fw-semibold); color: var(--text-primary); }
+.oi-kpi-delta-up { color: var(--success); font-size: var(--fs-caption); font-weight: var(--fw-semibold); }
+.oi-kpi-delta-down { color: var(--danger); font-size: var(--fs-caption); font-weight: var(--fw-semibold); }
+
+/* ---- Status pulse dot — reserved for genuine live/critical states ---- */
+.oi-pulse-dot {
+    display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--success); margin-right: var(--sp-8);
+    animation: oiPulse 1.6s infinite;
+}
+.oi-pulse-dot.danger { background: var(--danger); }
+
+/* ---- Badge ---- */
+.oi-badge {
+    display: inline-flex; align-items: center; gap: var(--sp-4);
+    font-size: var(--fs-caption); font-weight: var(--fw-semibold);
+    padding: var(--sp-4) var(--sp-12);
+    border-radius: var(--radius-badge);
+}
+.oi-badge.success { background: rgba(0,196,140,0.12); color: var(--success); border: 1px solid rgba(0,196,140,0.3); }
+.oi-badge.warning { background: rgba(255,197,61,0.12); color: var(--warning); border: 1px solid rgba(255,197,61,0.3); }
+.oi-badge.danger  { background: rgba(255,59,59,0.12); color: var(--danger); border: 1px solid rgba(255,59,59,0.3); }
+.oi-badge.ai      { background: rgba(139,92,246,0.12); color: var(--ai); border: 1px solid rgba(139,92,246,0.3); }
+.oi-badge.neutral { background: rgba(255,255,255,0.05); color: var(--text-secondary); border: 1px solid var(--border-color); }
+
+/* Prevent KPI iframe cards from touching adjacent section headers/cards.
+   The iframes themselves have no margin; add it via a wrapper class. */
+[data-testid="stColumn"] > div > [data-testid="element-container"] > iframe {
+    display: block;
+    margin-bottom: 0;
+}
+
+/* Ensure there is always a visual gap between hero/KPI rows and the next section */
+.oi-section-gap {
+    display: block;
+    height: var(--sp-32);
+}
+
+/* Fixes the left-accent border poking past the card's rounded corner —
+   border-radius alone doesn't clip overflow; needs overflow:hidden. */
+.oi-tier-2.accent-production, .oi-tier-2.accent-oee, .oi-tier-2.accent-quality,
+.oi-tier-2.accent-energy, .oi-tier-2.accent-supply, .oi-tier-2.accent-security,
+.oi-tier-2.accent-ai, .oi-tier-2.accent-success, .oi-tier-2.accent-warning,
+.oi-tier-2.accent-danger, .oi-tier-2.accent-info {
+    overflow: hidden;
+}

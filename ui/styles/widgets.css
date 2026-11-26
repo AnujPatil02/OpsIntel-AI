@@ -1,0 +1,149 @@
+/* ============================================================
+   NATIVE STREAMLIT WIDGET OVERRIDES
+   Every widget gets the enterprise look; none are left default.
+
+   Changes vs. previous version:
+     - REMOVED .stButton button[kind="primary"] here — this file and
+       components.css both defined it with contradictory values
+       (translucent-light-text here vs. solid-dark-text there), and
+       components.css silently won purely because it loads later in
+       CSS_LOAD_ORDER. That's a landmine: reorder the CSS list and every
+       primary button in the app flips style with no code change anywhere
+       flagging it. components.css is now the single definition.
+     - ADDED [data-testid="stExpander"] selectors alongside the legacy
+       .streamlit-expanderHeader/-Content class selectors. Streamlit has
+       changed the expander's internal DOM across versions; keeping both
+       is a defensive, zero-cost hedge against the app silently reverting
+       to unstyled default expanders after a Streamlit upgrade.
+   ============================================================ */
+
+/* ---- Buttons ---- */
+.stButton button, .stFormSubmitButton button {
+    border-radius: var(--radius-button) !important;
+    font-family: var(--font-body) !important;
+    font-size: var(--fs-body) !important;
+    transition: all var(--dur-hover) var(--ease-standard) !important;
+    border: 1px solid var(--border-color) !important;
+}
+/* Primary button style: see components.css (.stButton button[kind="primary"]) */
+.stButton button[kind="secondary"] {
+    background: var(--surface-primary) !important;
+    color: var(--text-secondary) !important;
+}
+.stButton button:hover {
+    background: var(--surface-hover) !important;
+    border-color: var(--border-color-strong) !important;
+}
+.stButton button:active { transform: scale(0.98); }
+.stButton button:disabled { color: var(--text-disabled) !important; opacity: 0.5; }
+
+/* ---- Select / Multiselect ---- */
+div[data-baseweb="select"] > div {
+    background-color: var(--surface-primary) !important;
+    border-color: var(--border-color) !important;
+    border-radius: var(--radius-input) !important;
+    color: var(--text-primary) !important;
+}
+div[data-baseweb="select"] > div:hover { border-color: var(--accent-brand) !important; }
+div[data-baseweb="popover"] { background-color: var(--surface-dialog) !important; }
+li[role="option"]:hover { background-color: var(--surface-hover) !important; }
+
+/* ---- Text / number input ---- */
+.stTextInput input, .stNumberInput input {
+    background-color: var(--surface-primary) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--radius-input) !important;
+    color: var(--text-primary) !important;
+}
+.stTextInput input:focus, .stNumberInput input:focus {
+    border-color: var(--accent-brand) !important;
+    box-shadow: 0 0 0 1px var(--accent-brand) !important;
+}
+
+/* ---- Date input ---- */
+.stDateInput input {
+    background-color: var(--surface-primary) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--radius-input) !important;
+    color: var(--text-primary) !important;
+}
+
+/* ---- Slider ---- */
+.stSlider [data-baseweb="slider"] > div > div { background: var(--accent-brand) !important; }
+.stSlider [role="slider"] { background: var(--accent-brand) !important; border: 2px solid var(--text-primary) !important; }
+
+/* ---- Radio / Checkbox ---- */
+.stRadio label, .stCheckbox label { color: var(--text-primary) !important; font-size: var(--fs-body) !important; }
+.stCheckbox [data-baseweb="checkbox"] span { border-color: var(--border-color) !important; }
+
+/* ---- Tabs ---- */
+.stTabs [data-baseweb="tab-list"] { border-bottom: 1px solid var(--border-color) !important; gap: var(--sp-24); }
+.stTabs [data-baseweb="tab"] {
+    color: var(--text-secondary) !important;
+    font-family: var(--font-body) !important;
+    font-size: var(--fs-body) !important;
+}
+.stTabs [aria-selected="true"] {
+    color: var(--text-primary) !important;
+    border-bottom-color: var(--accent-brand) !important;
+}
+
+/* ---- Expander (legacy class selectors — pre-1.3x Streamlit) ---- */
+.streamlit-expanderHeader {
+    background-color: var(--surface-primary) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--radius-card) !important;
+    color: var(--text-primary) !important;
+}
+.streamlit-expanderContent {
+    background-color: var(--bg-secondary) !important;
+    border: 1px solid var(--border-color) !important;
+    border-top: none !important;
+}
+/* ---- Expander (modern data-testid selectors — defensive redundancy) ---- */
+[data-testid="stExpander"] summary {
+    background-color: var(--surface-primary) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--radius-card) !important;
+    color: var(--text-primary) !important;
+}
+[data-testid="stExpander"] [data-testid="stExpanderDetails"] {
+    background-color: var(--bg-secondary) !important;
+    border: 1px solid var(--border-color) !important;
+    border-top: none !important;
+}
+
+/* ---- Chat input ---- */
+[data-testid="stChatInput"] textarea {
+    background-color: var(--surface-primary) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-primary) !important;
+    border-radius: var(--radius-input) !important;
+}
+
+/* ---- File uploader ---- */
+[data-testid="stFileUploader"] {
+    background-color: var(--surface-primary) !important;
+    border: 1px dashed var(--border-color) !important;
+    border-radius: var(--radius-card) !important;
+}
+
+/* ---- Dataframe (base pass — full styling in tables.css) ---- */
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--radius-card) !important;
+}
+
+/* ---- Dialog (st.dialog) ---- */
+div[role="dialog"] {
+    background-color: var(--surface-dialog) !important;
+    border: 1px solid var(--border-color-strong) !important;
+    border-radius: var(--radius-dialog) !important;
+    box-shadow: var(--shadow-3) !important;
+}
+
+/* ---- Segmented control (used for chip-style filters) ---- */
+[data-testid="stSegmentedControl"] label {
+    border-radius: var(--radius-badge) !important;
+    font-size: var(--fs-caption) !important;
+}

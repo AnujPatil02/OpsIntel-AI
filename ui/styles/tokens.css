@@ -1,0 +1,129 @@
+/* ============================================================
+   DESIGN TOKENS — single source of truth.
+
+   Every variable here resolves through var(--oi-x, fallback) where --oi-x
+   is written at runtime by ui/page_layout.py from ui/theme.py's COLORS /
+   MODULE_COLORS dicts. The literal hex fallbacks below exist ONLY as a
+   safety net if that injection ever fails to run — they are kept in sync
+   with theme.py by hand as a backstop, but the --oi-x value always wins
+   when present. Every other CSS file (base/cards/navigation/etc.) should
+   keep referencing the names in THIS file (--bg-primary, --module-quality,
+   etc.) — do not reference --oi-x directly from other stylesheets, so
+   this file stays the one and only translation layer.
+
+   COLLISION FIXES vs. previous version (module colors were not visually
+   distinct from each other or from brand):
+     --module-quality  was var(--warning)      -> now its own crimson
+     --module-energy   was #06B6D4 (== brand-alt) -> now its own teal
+     --module-supply   was var(--info) (== brand) -> now its own gold
+   ============================================================ */
+:root {
+    /* ---- Backgrounds ---- */
+    --bg-primary: var(--oi-bg, #0B0F14);
+    --bg-secondary: var(--oi-bg-secondary, #10151D);
+    --bg-sidebar: var(--oi-sidebar-bg, #0D1526);                 /* structural-only, deliberately
+                                               distinct from bg-secondary for
+                                               sidebar depth separation — no
+                                               Python equivalent needed */
+    --surface-primary: var(--oi-surface, #141A22);
+    --surface-hover: var(--oi-surface-hover, #1A222D);
+    --surface-dialog: var(--oi-surface-elevated, #1C2430);
+
+    /* ---- Borders ---- */
+    --border-color: var(--oi-border, #232B36);
+    --border-color-strong: #2E3949;
+
+    /* ---- Brand (locked: sidebar/logo stays blue; orange scoped to
+       Production/OEE module only, never nav) ---- */
+    --accent-brand: var(--oi-brand, #3B82F6);
+    --accent-brand-alt: var(--oi-brand-alt, #06B6D4);
+    --accent-orange: var(--oi-orange, #FF8A00);
+    --accent-primary-button: var(--accent-brand); /* spec suggested orange;
+        kept blue for consistency with locked sidebar/logo accent —
+        moved here from a duplicate :root{} block in components.css */
+
+    /* ---- Semantic status (universal health states) ---- */
+    --success: var(--oi-success, #00C48C);
+    --warning: var(--oi-warning, #FFC53D);
+    --danger:  var(--oi-critical, #FF3B3B);
+    --ai:      var(--oi-ai, #8B5CF6);
+    --info:    var(--oi-info, #3B82F6);
+
+    /* ---- Module-dedicated hues (fix collisions above) ---- */
+    --quality-accent: var(--oi-quality, #F43F5E);
+    --energy-accent:  var(--oi-teal, #14B8A6);
+    --supply-accent:  var(--oi-gold, #EAB308);
+
+    /* ---- Module identity (One Accent Rule — one visible module accent
+       per viewport region) ---- */
+    --module-production: var(--oi-mod-production, var(--accent-orange));
+    --module-oee:        var(--oi-mod-oee, var(--accent-orange));
+    --module-quality:    var(--oi-mod-quality, var(--quality-accent));
+    --module-energy:     var(--oi-mod-energy, var(--energy-accent));
+    --module-supply:     var(--oi-mod-supply, var(--supply-accent));
+    --module-security:   var(--oi-mod-security, #8A2F35);
+    --module-ai:         var(--oi-mod-ai, var(--ai));
+
+    /* ---- Text ---- */
+    --text-primary: var(--oi-text, #E8EDF2);
+    --text-secondary: var(--oi-text-secondary, #8B97A6);
+    --text-disabled: var(--oi-text-disabled, #5A6472);
+
+    /* ---- Typography ---- */
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-brand-serif: 'Fraunces', serif;   /* deprecated — no longer used
+                                                 for brand wordmark, kept
+                                                 defined only in case an
+                                                 unaudited file references it */
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+
+    --fs-display: 34px;
+    --fs-h1: 28px;
+    --fs-h2: 22px;
+    --fs-h3: 18px;
+    --fs-body: 15px;
+    --fs-caption: 13px;
+    --fs-kpi-large: 44px;
+    --fs-kpi-small: 26px;
+
+    --fw-regular: 400;
+    --fw-medium: 500;
+    --fw-semibold: 600;
+    --fw-bold: 700;
+
+    /* ---- Spacing (8pt system) ---- */
+    --sp-4: 4px;  --sp-8: 8px;  --sp-12: 12px; --sp-16: 16px;
+    --sp-24: 24px; --sp-32: 32px; --sp-40: 40px; --sp-48: 48px;
+    --sp-64: 64px; --sp-80: 80px;
+
+    /* ---- Radius — tightened toward "precision instrument," away from
+       "enormous rounded rectangle" (was 18/12/10/20) ---- */
+    --radius-card: 14px;
+    --radius-button: 8px;
+    --radius-input: 8px;
+    --radius-badge: 999px;
+    --radius-dialog: 16px;
+
+    /* ---- Shadows (pure black only — no colored glow, not a gaming HUD) ---- */
+    --shadow-1: 0 4px 18px rgba(0,0,0,0.20);
+    --shadow-2: 0 10px 28px rgba(0,0,0,0.28);
+    --shadow-3: 0 20px 48px rgba(0,0,0,0.35);
+
+    /* ---- Motion ---- */
+    --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+    --dur-hover: 150ms;
+    --dur-press: 180ms;
+    --dur-card-hover: 220ms;
+    --dur-sidebar: 220ms;
+    --dur-dialog: 250ms;
+    --dur-page-fade: 350ms;
+    --dur-kpi-count: 650ms;
+    --dur-chart-entrance: 600ms;
+
+    /* ---- Grid ---- */
+    --content-max-width: 1600px;
+    --outer-padding: 32px;
+    --card-gap: 24px;
+    --section-gap: 40px;
+}

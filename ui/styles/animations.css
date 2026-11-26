@@ -1,0 +1,131 @@
+/* ============================================================
+   MOTION SYSTEM — single easing curve, purposeful only
+
+   Changes vs. previous version:
+     - Removed the duplicate :root{--ease-standard} block — tokens.css
+       already defines this and loads first; redeclaring it here was
+       redundant (same value, but a second source of truth to keep in sync).
+     - Removed dead rules targeting .oi-topbar / .oi-action-col — no
+       Python file wraps content in these classes (topbar.py uses
+       st.columns directly).
+     - Removed .oi-notif-badge rules — locked decision is "no alert count
+       badge" on the notification bell; this class is never emitted.
+     - Removed the .oi-topbar [stTextInput] focus rule — there is no
+       global search input built yet (Ctrl+K / search is explicitly
+       deferred); the rule targeted an element that doesn't exist, which
+       reads as a feature that's implemented when it isn't.
+   ============================================================ */
+
+/* ---- Entrance animations (session-gated via ui/motion.py) ---- */
+@keyframes oiFadeUp   { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+@keyframes oiFadeIn   { from { opacity:0; } to { opacity:1; } }
+@keyframes oiSlideUp6 { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+@keyframes oiScaleIn  { from { opacity:0; transform:scale(0.98); } to { opacity:1; transform:scale(1); } }
+
+.oi-anim-fade-up  { animation: oiFadeUp 300ms var(--ease-standard) both; }
+.oi-anim-fade-in  { animation: oiFadeIn 300ms var(--ease-standard) both; }
+.oi-anim-slide-up { animation: oiSlideUp6 300ms var(--ease-standard) both; }
+.oi-anim-scale-in { animation: oiScaleIn 250ms var(--ease-standard) both; }
+
+/* Staggered hierarchy: hero -> summary -> KPIs -> charts -> alerts */
+.oi-stagger-1 { animation-delay: 0ms; }
+.oi-stagger-2 { animation-delay: 80ms; }
+.oi-stagger-3 { animation-delay: 160ms; }
+.oi-stagger-4 { animation-delay: 240ms; }
+.oi-stagger-5 { animation-delay: 320ms; }
+
+/* ---- Card hover: shadow + subtle lighten + border brighten only ---- */
+.oi-tier-2 {
+    transition: box-shadow 200ms var(--ease-standard),
+                background-color 200ms var(--ease-standard),
+                border-color 200ms var(--ease-standard);
+}
+.oi-tier-2:hover {
+    box-shadow: var(--shadow-2);
+    background: var(--surface-hover);
+    border-color: var(--border-color-strong);
+}
+
+/* ---- Buttons ---- */
+.stButton button {
+    transition: background 150ms var(--ease-standard), box-shadow 150ms var(--ease-standard),
+                transform 100ms var(--ease-standard), opacity 150ms var(--ease-standard) !important;
+}
+.stButton button[kind="primary"]:hover { filter: brightness(1.08); box-shadow: 0 4px 14px rgba(59,130,246,0.25); }
+.stButton button:active { transform: scale(0.97); }
+.stButton button:disabled { opacity: 0.45 !important; cursor: not-allowed !important; }
+
+/* ---- Sidebar: animate width only, not individual icons ---- */
+section[data-testid="stSidebar"] {
+    transition: min-width 220ms var(--ease-standard), max-width 220ms var(--ease-standard);
+}
+.oi-sidebar-title, .oi-sidebar-tagline, .oi-nav-group-label {
+    transition: opacity 180ms var(--ease-standard);
+}
+
+/* ---- Section header underline grow ---- */
+.oi-card-title { position: relative; display: inline-block; padding-bottom: 4px; }
+.oi-card-title::after {
+    content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 0;
+    background: var(--accent-brand); transition: width 150ms var(--ease-standard);
+}
+.oi-tier-2:hover .oi-card-title::after,
+.oi-tier-1:hover .oi-card-title::after { width: 100%; }
+
+/* ---- Export button icon micro-rotation on click ---- */
+.oi-export-icon { display: inline-block; transition: transform 180ms var(--ease-standard); }
+.stButton button:active .oi-export-icon { transform: rotate(8deg); }
+
+/* ---- Dialogs ---- */
+div[role="dialog"] { animation: oiScaleIn 250ms var(--ease-standard) both; }
+div[data-baseweb="modal"] > div:first-child { animation: oiFadeIn 250ms var(--ease-standard) both; }
+
+/* ---- AI / Minerva ---- */
+.oi-ai-card { animation: oiFadeUp 300ms var(--ease-standard) both; }
+[data-testid="stChatMessage"] { animation: oiFadeUp 250ms var(--ease-standard) both; }
+
+@keyframes oiTypingDot { 0%,60%,100% { opacity: 0.25; } 30% { opacity: 1; } }
+.oi-typing-dot { display:inline-block; width:5px; height:5px; border-radius:50%; background: var(--ai); margin-right:3px; animation: oiTypingDot 1.2s infinite; }
+.oi-typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.oi-typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+.oi-prompt-chip button { transition: background 150ms var(--ease-standard), border-color 150ms var(--ease-standard) !important; }
+.oi-prompt-chip button:hover { background: rgba(139,92,246,0.10) !important; border-color: var(--ai) !important; }
+
+/* ---- Service-status heartbeat pulse — use ONLY for genuine service
+   health dots (e.g. sidebar "FastAPI — Online"), never for a "LIVE data"
+   claim. Pulses every ~9s, not continuously, so it reads as a status
+   confirmation rather than a busy/loading indicator. ---- */
+@keyframes oiLiveHeartbeat {
+    0%, 92%, 100% { box-shadow: 0 0 0 0 rgba(0,196,140,0); }
+    94% { box-shadow: 0 0 0 4px rgba(0,196,140,0.35); }
+    96% { box-shadow: 0 0 0 0 rgba(0,196,140,0); }
+}
+.oi-live-dot { animation: oiLiveHeartbeat 9s ease-in-out infinite; }
+
+/* ---- KPI delta highlight when a value changes after filter/plant switch ---- */
+@keyframes oiValueHighlight {
+    0%   { background: rgba(59,130,246,0.18); }
+    100% { background: transparent; }
+}
+.oi-kpi-changed { animation: oiValueHighlight 450ms var(--ease-standard) both; border-radius: 6px; }
+
+/* ---- Skeleton-to-content crossfade ---- */
+.oi-skeleton { animation: oiSkeletonShimmer 1.4s ease-in-out infinite, oiFadeIn 250ms var(--ease-standard) both; }
+@keyframes oiSkeletonShimmer {
+    0%   { background-position: -200px 0; }
+    100% { background-position: calc(200px + 100%) 0; }
+}
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* ---- Focus states — never removed ---- */
+.stButton button:focus-visible,
+[data-testid="stTextInput"] input:focus-visible,
+[data-baseweb="select"] > div:focus-within {
+    outline: 2px solid var(--accent-brand) !important;
+    outline-offset: 1px;
+}

@@ -1,0 +1,224 @@
+/* ============================================================
+   NAVIGATION — topbar, breadcrumbs, context strip, sidebar
+
+   Change in this pass:
+     - REMOVED the ":first-of-type" collapse-toggle button rule. The
+       collapse toggle no longer exists in sidebar.py (sidebar is
+       permanently expanded per direct request) — "Command Center" is
+       now the first button in the sidebar, and this rule would have
+       silently shrunk it to 28px height / 11px font, since the selector
+       only cares about DOM position, not what used to be there.
+     - --bg-sidebar now resolves through --oi-sidebar-bg (see tokens.css)
+       so this file needs no further edits when the sidebar color changes.
+   ============================================================ */
+
+/* ---- Individual topbar stat cards (WindSense-AI reference style) ---- */
+.oi-stat-card {
+    position: relative;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-card);
+    padding: 8px 14px 10px 14px;
+    height: 100%;
+    box-sizing: border-box;
+}
+.oi-stat-label {
+    font-size: 9px; color: var(--text-secondary);
+    text-transform: uppercase; letter-spacing: 0.07em;
+}
+.oi-stat-value {
+    font-family: var(--font-mono); font-size: 15px; font-weight: 700;
+    color: var(--text-primary); margin-top: 3px;
+}
+.oi-stat-dot {
+    position: absolute; bottom: 8px; right: 10px;
+    width: 6px; height: 6px; border-radius: 50%;
+}
+
+/* ---- Page-header icon badge (WindSense-AI reference style) ---- */
+.oi-page-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border-radius: 10px;
+    font-size: 17px; flex-shrink: 0;
+}
+
+.oi-topbar-logo {
+    font-family: var(--font-heading);
+    font-size: 18px; font-weight: 700; color: var(--accent-brand);
+}
+.oi-topbar-logo span { color: var(--text-primary); }
+.oi-topbar-subtitle { font-size: 10.5px; color: var(--text-secondary); margin-top: 1px; }
+
+.oi-status-badge {
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:11.5px; font-weight: var(--fw-semibold);
+    padding:4px 12px; border-radius: var(--radius-badge);
+    border: 1px solid var(--border-color);
+}
+.oi-status-badge.connected {
+    background:rgba(0,196,140,0.12); color:var(--success);
+    border:1px solid rgba(0,196,140,0.3);
+}
+
+/* was: display: flex; (stretched to fill the whole column) */
+.oi-topbar-fleet {
+    display: inline-flex;      /* hugs its own content now */
+    width: fit-content;
+    align-items: center; gap: 20px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-card);
+    padding: 8px 20px;
+}
+.oi-fleet-stat { display:flex; flex-direction:column; align-items:center; }
+.oi-fleet-label { font-size: 9px; color: var(--text-secondary); text-transform:uppercase; letter-spacing:0.07em; }
+.oi-fleet-value { font-family: var(--font-mono); font-size: 15px; font-weight:600; color: var(--text-primary); margin-top:2px; }
+.oi-fleet-sep { width:1px; height:28px; background: var(--border-color); }
+
+.oi-topbar-divider {
+    border-bottom: 1px solid var(--border-color);
+    margin: 0 calc(-1 * var(--outer-padding)) 0 calc(-1 * var(--outer-padding));
+}
+
+.oi-breadcrumb {
+    display: flex; align-items: center; gap: var(--sp-8);
+    font-size: 15px; color: var(--text-secondary);
+}
+.oi-crumb { color: var(--text-secondary); }
+.oi-crumb-current { color: var(--text-primary); font-size: 15px; font-weight: var(--fw-semibold); }
+.oi-crumb-sep { display:flex; align-items:center; opacity: 0.6; }
+
+.oi-context-strip {
+    display:flex; align-items:center; gap:var(--sp-16);
+    height:48px;
+    font-size:var(--fs-caption); color:var(--text-secondary);
+    border-bottom:1px solid var(--border-color);
+    margin:0 calc(-1 * var(--outer-padding)) var(--sp-24) calc(-1 * var(--outer-padding));
+    padding:0 var(--outer-padding);
+    background: var(--surface-primary);
+}
+.oi-context-strip b { color:var(--text-primary); font-weight:var(--fw-semibold); }
+.oi-context-sep { width:1px; height:14px; background:var(--border-color-strong); }
+
+section[data-testid="stSidebar"] {
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--border-color);
+}
+
+.oi-sidebar-brand {
+    display:flex; align-items:center; gap:10px; padding:16px 12px 14px 12px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 8px;
+}
+.oi-sidebar-logo {
+    width:32px; height:32px; border-radius:8px; flex-shrink:0;
+    background:rgba(59,130,246,0.14); border:1px solid rgba(59,130,246,0.35);
+    display:flex; align-items:center; justify-content:center; font-size:15px;
+}
+.oi-sidebar-title {
+    font-family: var(--font-heading); font-size:16px; font-weight:700; color:var(--accent-brand);
+    line-height:1.2;
+}
+.oi-sidebar-title span { color:var(--text-primary); }
+.oi-sidebar-tagline { font-size:10px; color:var(--text-secondary); margin-top:1px; }
+
+.oi-nav-group-label {
+    font-size:9.5px; color:var(--text-secondary); text-transform:uppercase;
+    letter-spacing:0.10em; font-weight:600;
+    padding: 14px 12px 10px 12px;
+    margin:0;
+}
+
+/* All sidebar nav buttons — now bordered, with a lift + glow on hover
+   and a stronger active state. Margin-bottom added so each item reads
+   as its own card instead of a flat list row. */
+section[data-testid="stSidebar"] div[data-testid="stButton"] {
+    margin-bottom: 3px !important;
+}
+section[data-testid="stSidebar"] div[data-testid="stButton"] button {
+    background: rgba(255,255,255,0.02) !important;
+    border: 1px solid rgba(59,130,246,0.30) !important;
+    border-radius: 10px !important;
+    color: var(--text-secondary) !important;
+    text-align: left !important;
+    justify-content: flex-start !important;
+    font-size: 13.5px !important;
+    font-family: var(--font-body) !important;
+    padding: 12px 16px !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    max-height: 46px !important;
+    box-shadow: none !important;
+    outline: none !important;
+    width: 100% !important;
+    line-height: 1.3 !important;
+    transition: background var(--dur-hover) var(--ease-standard),
+                color var(--dur-hover) var(--ease-standard),
+                border-color var(--dur-hover) var(--ease-standard),
+                transform var(--dur-hover) var(--ease-standard),
+                box-shadow var(--dur-hover) var(--ease-standard) !important;
+}
+section[data-testid="stSidebar"] div[data-testid="stButton"] button:hover {
+    background: rgba(255,255,255,0.06) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--accent-brand) !important;
+    transform: translateX(2px) !important;
+    box-shadow: 0 0 0 1px rgba(59,130,246,0.25), 0 4px 10px rgba(0,0,0,0.25) !important;
+}
+section[data-testid="stSidebar"] button[kind="primary"] {
+    background: rgba(59,130,246,0.14) !important;
+    border: 1px solid var(--accent-brand) !important;
+    border-left: 3px solid var(--accent-brand) !important;
+    color: var(--text-primary) !important;
+    font-weight: 600 !important;
+    padding: 12px 16px 12px 13px !important;
+    box-shadow: 0 0 0 1px rgba(59,130,246,0.20) !important;
+}
+section[data-testid="stSidebar"] button[kind="primary"]:hover {
+    background: rgba(59,130,246,0.20) !important;
+    transform: translateX(2px) !important;
+}
+section[data-testid="stSidebar"] button[kind="primary"]:focus,
+section[data-testid="stSidebar"] button[kind="secondary"]:focus,
+section[data-testid="stSidebar"] div[data-testid="stButton"] button:focus {
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+.oi-sidebar-context {
+    padding: 8px 12px 4px 12px;
+    border-top: 1px solid var(--border-color);
+    margin-top: 8px;
+}
+.oi-context-chip {
+    display: inline-block;
+    font-size: 10.5px;
+    font-family: var(--font-mono);
+    color: var(--text-secondary);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-badge);
+    padding: 3px 10px;
+    margin: 4px 6px 4px 0;
+}
+
+.oi-sidebar-footer {
+    margin-top: auto;
+    padding: 12px;
+    border-top: 1px solid var(--border-color);
+}
+.oi-status-row {
+    display:flex; align-items:center; font-size:11.5px;
+    color:var(--text-secondary); padding:3px 2px; gap:8px;
+}
+.oi-status-dot { width:6px; height:6px; border-radius:50%; display:inline-block; flex-shrink:0; }
+.oi-status-dot.good { background:var(--success); }
+.oi-status-dot.ai   { background:var(--ai); }
+
+.oi-app-footer {
+    height:28px; display:flex; align-items:center; gap:var(--sp-12);
+    font-size:10.5px; color:var(--text-disabled);
+    border-top:1px solid var(--border-color); margin-top:var(--sp-40);
+    padding-top:var(--sp-8);
+}
+.oi-app-footer .sep { width:1px; height:10px; background:var(--border-color); }

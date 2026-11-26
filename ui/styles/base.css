@@ -1,0 +1,59 @@
+/* ============================================================
+   BASE — grid texture background, layered depth, global resets
+
+   Changes vs. previous version:
+     - Hardcoded hex (#0B0F14, #E8EDF2, #232B36) replaced with tokens.css
+       variables — this file previously duplicated values that tokens.css
+       already owns, meaning a future palette change had to be made in two
+       places to actually take effect everywhere.
+     - Added one subtle brand-tinted radial gradient (5% opacity, anchored
+       top-left) layered under the grid, per the "much stronger depth...
+       occasional radial illumination" direction — the grid itself is
+       intentionally left just as faint as before ("felt, not noticed").
+   ============================================================ */
+
+.stApp {
+    background-color: var(--bg-primary);
+    background-image:
+        radial-gradient(ellipse 900px 500px at 15% -10%,
+                         rgba(59,130,246,0.05), transparent 60%),
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: auto, 32px 32px, 32px 32px;
+    background-position: 0 0;
+    font-family: var(--font-body);
+    color: var(--text-primary);
+}
+
+#MainMenu, footer, header { visibility: hidden; }
+
+/* Remove the empty Streamlit header block that was creating the blank topbar area */
+[data-testid="stHeader"] {
+    display: none !important;
+}
+
+/* Ensure the block container sits flush at the top with no extra padding */
+[data-testid="stAppViewContainer"] > section:first-child {
+    padding-top: 0 !important;
+}
+
+.block-container {
+    padding-top: 0 !important;
+    max-width: var(--content-max-width);
+    padding-left: var(--outer-padding) !important;
+    padding-right: var(--outer-padding) !important;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading) !important;
+    color: var(--text-primary) !important;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+
+hr, [data-testid="stDivider"] {
+    border-color: var(--border-color) !important;
+    margin: var(--sp-24) 0 !important;
+}

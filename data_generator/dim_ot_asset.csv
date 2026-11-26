@@ -1,0 +1,121 @@
+plant_id,line_id,machine_id,asset_type,firmware_age_months,network_zone,criticality,cyber_risk_score,last_patch_date
+1,1,1,SCADA,21,Isolated,High,3.83,2024-12-18
+1,1,2,SCADA,27,OT-LAN,Medium,5.6,2024-06-21
+1,1,3,SCADA,35,OT-LAN,High,6.99,2023-10-25
+1,1,4,CNC Controller,34,Isolated,Critical,5.78,2023-11-24
+1,1,5,PLC,36,DMZ,High,8.3,2023-09-25
+1,1,6,SCADA,32,OT-LAN,Medium,6.16,2024-01-23
+1,1,7,PLC,4,OT-LAN,Medium,3.04,2026-05-12
+1,1,8,PLC,20,OT-LAN,Low,4.32,2025-01-17
+1,2,1,PLC,25,Isolated,High,4.28,2024-08-20
+1,2,2,PLC,21,DMZ,Low,5.63,2024-12-18
+1,2,3,CNC Controller,31,Internet-Accessible,Critical,9.44,2024-02-22
+1,2,4,CNC Controller,18,Internet-Accessible,Medium,7.0,2025-03-18
+1,2,5,Industrial Router,6,OT-LAN,Critical,4.27,2026-03-13
+1,2,6,CNC Controller,19,DMZ,Medium,5.91,2025-02-16
+1,2,7,SCADA,27,OT-LAN,High,6.1,2024-06-21
+1,2,8,Industrial Router,14,DMZ,Medium,5.36,2025-07-16
+1,3,1,PLC,33,OT-LAN,Medium,6.27,2023-12-24
+1,3,2,Industrial Router,4,Isolated,Critical,2.44,2026-05-12
+1,3,3,PLC,20,OT-LAN,Medium,4.82,2025-01-17
+1,3,4,SCADA,27,OT-LAN,Medium,5.6,2024-06-21
+1,3,5,HMI,24,Internet-Accessible,Low,7.17,2024-09-19
+1,3,6,Industrial Router,5,OT-LAN,Low,2.66,2026-04-12
+1,3,7,CNC Controller,24,Isolated,Medium,3.67,2024-09-19
+1,3,8,CNC Controller,28,Internet-Accessible,High,8.61,2024-05-22
+2,1,1,SCADA,31,Internet-Accessible,Medium,8.44,2024-02-22
+2,1,2,PLC,5,DMZ,Medium,4.36,2026-04-12
+2,1,3,HMI,23,Internet-Accessible,Low,7.06,2024-10-19
+2,1,4,CNC Controller,9,Isolated,Medium,2.0,2025-12-13
+2,1,5,SCADA,22,Isolated,High,3.94,2024-11-18
+2,1,6,PLC,30,DMZ,Critical,8.13,2024-03-23
+2,1,7,PLC,6,Isolated,Medium,1.67,2026-03-13
+2,1,8,HMI,1,OT-LAN,High,3.21,2026-08-10
+2,2,1,CNC Controller,33,OT-LAN,Medium,6.27,2023-12-24
+2,2,2,PLC,25,Isolated,High,4.28,2024-08-20
+2,2,3,PLC,31,OT-LAN,Medium,6.04,2024-02-22
+2,2,4,Industrial Router,6,OT-LAN,Medium,3.27,2026-03-13
+2,2,5,Industrial Router,16,Internet-Accessible,Medium,6.78,2025-05-17
+2,2,6,CNC Controller,20,DMZ,Medium,6.02,2025-01-17
+2,2,7,PLC,6,DMZ,Medium,4.47,2026-03-13
+2,2,8,SCADA,1,OT-LAN,High,3.21,2026-08-10
+2,3,1,Industrial Router,2,Isolated,Critical,2.22,2026-07-11
+2,3,2,CNC Controller,14,Isolated,Low,2.06,2025-07-16
+2,3,3,SCADA,8,Internet-Accessible,Low,5.39,2026-01-12
+2,3,4,PLC,22,OT-LAN,Medium,5.04,2024-11-18
+2,3,5,HMI,25,OT-LAN,High,5.88,2024-08-20
+2,3,6,PLC,9,OT-LAN,High,4.1,2025-12-13
+2,3,7,PLC,13,DMZ,High,5.74,2025-08-15
+2,3,8,CNC Controller,12,OT-LAN,Medium,3.93,2025-09-14
+3,1,1,CNC Controller,32,DMZ,Medium,7.36,2024-01-23
+3,1,2,HMI,27,Isolated,Medium,4.0,2024-06-21
+3,1,3,HMI,36,Internet-Accessible,High,9.5,2023-09-25
+3,1,4,PLC,26,OT-LAN,High,5.99,2024-07-21
+3,1,5,PLC,35,Isolated,Medium,4.89,2023-10-25
+3,1,6,SCADA,23,DMZ,Low,5.86,2024-10-19
+3,1,7,CNC Controller,1,Isolated,High,1.61,2026-08-10
+3,1,8,SCADA,6,Internet-Accessible,Critical,6.67,2026-03-13
+3,2,1,SCADA,9,Internet-Accessible,Low,5.5,2025-12-13
+3,2,2,PLC,10,DMZ,High,5.41,2025-11-13
+3,2,3,SCADA,36,OT-LAN,Low,6.1,2023-09-25
+3,2,4,PLC,24,OT-LAN,Low,4.77,2024-09-19
+3,2,5,HMI,14,Isolated,High,3.06,2025-07-16
+3,2,6,HMI,6,OT-LAN,High,3.77,2026-03-13
+3,2,7,Industrial Router,32,OT-LAN,Critical,7.16,2024-01-23
+3,2,8,HMI,5,Isolated,Medium,1.56,2026-04-12
+3,3,1,Industrial Router,22,OT-LAN,Low,4.54,2024-11-18
+3,3,2,Industrial Router,6,Isolated,Medium,1.67,2026-03-13
+3,3,3,SCADA,17,DMZ,Medium,5.69,2025-04-17
+3,3,4,HMI,36,OT-LAN,High,7.1,2023-09-25
+3,3,5,HMI,33,Isolated,Medium,4.67,2023-12-24
+3,3,6,SCADA,29,OT-LAN,Medium,5.82,2024-04-22
+3,3,7,CNC Controller,23,DMZ,High,6.86,2024-10-19
+3,3,8,CNC Controller,12,DMZ,High,5.63,2025-09-14
+4,1,1,HMI,3,OT-LAN,High,3.43,2026-06-11
+4,1,2,CNC Controller,32,Isolated,Medium,4.56,2024-01-23
+4,1,3,Industrial Router,33,OT-LAN,Medium,6.27,2023-12-24
+4,1,4,HMI,35,OT-LAN,Critical,7.49,2023-10-25
+4,1,5,SCADA,25,DMZ,Medium,6.58,2024-08-20
+4,1,6,CNC Controller,27,Isolated,High,4.5,2024-06-21
+4,1,7,CNC Controller,26,Isolated,Low,3.39,2024-07-21
+4,1,8,Industrial Router,2,OT-LAN,Medium,2.82,2026-07-11
+4,2,1,Industrial Router,1,Isolated,Medium,1.11,2026-08-10
+4,2,2,CNC Controller,4,Isolated,Low,0.94,2026-05-12
+4,2,3,Industrial Router,13,Isolated,Critical,3.44,2025-08-15
+4,2,4,SCADA,16,OT-LAN,Medium,4.38,2025-05-17
+4,2,5,HMI,7,OT-LAN,Low,2.88,2026-02-11
+4,2,6,HMI,23,OT-LAN,Medium,5.16,2024-10-19
+4,2,7,SCADA,19,DMZ,High,6.41,2025-02-16
+4,2,8,CNC Controller,31,Internet-Accessible,High,8.94,2024-02-22
+4,3,1,Industrial Router,7,Internet-Accessible,Medium,5.78,2026-02-11
+4,3,2,CNC Controller,32,Internet-Accessible,High,9.06,2024-01-23
+4,3,3,SCADA,14,Internet-Accessible,High,7.06,2025-07-16
+4,3,4,CNC Controller,16,OT-LAN,Medium,4.38,2025-05-17
+4,3,5,CNC Controller,0,DMZ,High,4.3,2026-09-09
+4,3,6,HMI,32,OT-LAN,High,6.66,2024-01-23
+4,3,7,CNC Controller,31,OT-LAN,Critical,7.04,2024-02-22
+4,3,8,CNC Controller,9,Isolated,Medium,2.0,2025-12-13
+5,1,1,HMI,1,DMZ,Low,3.41,2026-08-10
+5,1,2,CNC Controller,8,DMZ,Medium,4.69,2026-01-12
+5,1,3,CNC Controller,2,Isolated,High,1.72,2026-07-11
+5,1,4,SCADA,34,Isolated,High,5.28,2023-11-24
+5,1,5,CNC Controller,17,DMZ,High,6.19,2025-04-17
+5,1,6,PLC,14,DMZ,High,5.86,2025-07-16
+5,1,7,CNC Controller,26,OT-LAN,High,5.99,2024-07-21
+5,1,8,SCADA,36,Isolated,Critical,6.0,2023-09-25
+5,2,1,Industrial Router,17,OT-LAN,Low,3.99,2025-04-17
+5,2,2,PLC,26,OT-LAN,High,5.99,2024-07-21
+5,2,3,CNC Controller,8,OT-LAN,Low,2.99,2026-01-12
+5,2,4,Industrial Router,10,OT-LAN,Medium,3.71,2025-11-13
+5,2,5,HMI,13,OT-LAN,High,4.54,2025-08-15
+5,2,6,PLC,12,Internet-Accessible,Medium,6.33,2025-09-14
+5,2,7,Industrial Router,10,Isolated,Medium,2.11,2025-11-13
+5,2,8,Industrial Router,12,Internet-Accessible,Critical,7.33,2025-09-14
+5,3,1,SCADA,14,OT-LAN,Medium,4.16,2025-07-16
+5,3,2,SCADA,3,Internet-Accessible,Medium,5.33,2026-06-11
+5,3,3,CNC Controller,5,DMZ,Low,3.86,2026-04-12
+5,3,4,SCADA,0,Isolated,Medium,1.0,2026-09-09
+5,3,5,SCADA,19,Internet-Accessible,Low,6.61,2025-02-16
+5,3,6,SCADA,20,DMZ,High,6.52,2025-01-17
+5,3,7,PLC,25,OT-LAN,Low,4.88,2024-08-20
+5,3,8,SCADA,31,Isolated,Low,3.94,2024-02-22

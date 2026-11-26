@@ -1,0 +1,45 @@
+/* ============================================================
+   TABLE STYLING — native st.dataframe
+
+   Correction vs. previous version: this file's comment used to say
+   streamlit-aggrid was "flagging for a decision" as a future dependency
+   not yet added — but components.css already ships a working
+   .ag-theme-alpine-dark block, meaning that decision was already made.
+   The two systems are NOT redundant with each other; they cover two
+   different table needs used side-by-side across the app:
+
+     - st.dataframe (styled by THIS file): quick/simple tables — native
+       column sort, native per-column filter icon, native CSV export via
+       the toolbar, row hover. No sticky header, no per-column filter
+       dropdowns, no expandable rows.
+     - AgGrid (styled by components.css's .ag-theme-alpine-dark): the
+       richer grid used wherever sticky headers, sortable multi-column
+       filtering, or expandable rows are actually needed (e.g. downtime
+       Pareto tables, supplier scorecards, OT asset registry).
+
+   New view code should use st.dataframe for a quick read-only table and
+   AgGrid when the table needs the richer interaction — not one universally.
+   ============================================================ */
+
+[data-testid="stDataFrame"] {
+    background-color: var(--surface-primary) !important;
+}
+[data-testid="stDataFrame"] thead tr th {
+    background-color: var(--bg-secondary) !important;
+    color: var(--text-secondary) !important;
+    font-size: var(--fs-caption) !important;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--border-color) !important;
+}
+[data-testid="stDataFrame"] tbody tr:nth-child(even) {
+    background-color: rgba(255,255,255,0.02) !important;
+}
+[data-testid="stDataFrame"] tbody tr:hover {
+    background-color: var(--surface-hover) !important;
+}
+[data-testid="stDataFrame"] td {
+    font-family: var(--font-mono) !important;
+    font-size: var(--fs-caption) !important;
+    color: var(--text-primary) !important;
+}

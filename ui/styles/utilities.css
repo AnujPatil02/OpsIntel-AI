@@ -1,0 +1,29 @@
+/* ============================================================
+   HELPER / UTILITY CLASSES
+   ============================================================ */
+
+[data-testid="stVerticalBlock"] {
+    gap: 0.6rem !important;
+}
+
+   .oi-flex { display: flex; }
+.oi-flex-col { display: flex; flex-direction: column; }
+.oi-items-center { align-items: center; }
+.oi-justify-between { justify-content: space-between; }
+.oi-gap-8  { gap: var(--sp-8); }
+.oi-gap-16 { gap: var(--sp-16); }
+.oi-gap-24 { gap: var(--sp-24); }
+
+.oi-mt-8  { margin-top: var(--sp-8); }
+.oi-mt-16 { margin-top: var(--sp-16); }
+.oi-mt-24 { margin-top: var(--sp-24); }
+.oi-mb-8  { margin-bottom: var(--sp-8); }
+.oi-mb-16 { margin-bottom: var(--sp-16); }
+.oi-mb-24 { margin-bottom: var(--sp-24); }
+
+.oi-text-secondary { color: var(--text-secondary); }
+.oi-text-disabled { color: var(--text-disabled); }
+.oi-w-full { width: 100%; }
+.oi-hidden { display: none; }
+
+.oi-caption { font-size: var(--fs-caption); color: var(--text-secondary); }
