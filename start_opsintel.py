@@ -5,7 +5,7 @@ Run:  python start_opsintel.py
 
 Launches, in order:
   1. FastAPI backend  (api.main:app)  ->  http://127.0.0.1:8000/docs
-  2. MLflow UI                        ->  http://127.0.0.1:5000
+  2. MLflow UI                        ->  http://127.0.0.1:5001
   3. Streamlit dashboard (foreground) ->  http://localhost:8501
 
 FastAPI and MLflow are started as background subprocesses and
@@ -54,7 +54,7 @@ MLFLOW_DIR = ROOT / "mlruns"
 MLFLOW_URI = MLFLOW_DIR.as_uri()
 
 API_HOST,    API_PORT    = "127.0.0.1", 8000
-MLFLOW_HOST, MLFLOW_PORT = "127.0.0.1", 5000
+MLFLOW_HOST, MLFLOW_PORT = "127.0.0.1", 5001
 STREAMLIT_PORT           = 8501
 
 # Set True to force ML model retraining on every launch

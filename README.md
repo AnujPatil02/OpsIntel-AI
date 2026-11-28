@@ -279,7 +279,7 @@ python -m streamlit run dashboard/app.py
 python reports/generate_pdf.py
 pytest
 ```
-
+python start_opsintel.py
 ---
 
 ## 8. Notebooks
