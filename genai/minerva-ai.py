@@ -1,10 +1,10 @@
 """
-PlantGPT — queries relevant API endpoints based on keywords in the
+Minerva AI — queries relevant API endpoints based on keywords in the
 question, then asks Gemini to synthesize a natural language answer
 grounded in that real data.
 
 Fixes vs. previous version:
-  - ask_plantgpt() had no error handling around the Gemini call — a
+  - ask_minerva_ai() had no error handling around the Gemini call — a
     missing API key or a transient Gemini outage crashed the entire
     Streamlit page with a raw traceback, unlike every other data source
     in this app (which all degrade to an honest "not connected" state).
@@ -14,7 +14,7 @@ Fixes vs. previous version:
     which the model could reference as if it were real plant data.
     gather_context() now filters those out before building the prompt.
 
-Run standalone test: python genai/plantgpt.py
+Run standalone test: python genai/minerva-ai.py
 """
 
 import sys
@@ -85,7 +85,7 @@ def gather_context(question: str, plant_id: int = 1) -> str:
     return "\n".join(context_parts)
 
 
-def ask_plantgpt(question: str, plant_id: int = 1) -> str:
+def ask_minerva_ai(question: str, plant_id: int = 1) -> str:
     context = gather_context(question, plant_id)
     prompt = build_prompt(question, context)
 
@@ -103,5 +103,5 @@ def ask_plantgpt(question: str, plant_id: int = 1) -> str:
 
 if __name__ == "__main__":
     test_question = "Why did OEE drop this week and what should I do?"
-    answer = ask_plantgpt(test_question, plant_id=2)
+    answer = ask_minerva_ai(test_question, plant_id=2)
     print(f"Q: {test_question}\n\nA: {answer}")

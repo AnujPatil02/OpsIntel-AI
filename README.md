@@ -1,371 +1,310 @@
+<div align="center">
+
+<img src="assets/logo.png" alt="OpsIntel AI logo" width="120"/>
+
 # OpsIntel AI
+### Manufacturing Operations Intelligence Platform
 
-**Enterprise Manufacturing Intelligence and Analytics Suite**
+*OEE Analytics · Quality Intelligence · Energy and Utility · Supply Chain · OT Security Analytics · GenAI Copilot*
 
-OEE Analytics | Production BI | Quality Intelligence | Energy and Utility | Supply Chain | OT Security Analytics | GenAI Copilot
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)
+![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?logo=powerbi&logoColor=black)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL%20%2B%20TimescaleDB-336791?logo=postgresql&logoColor=white)
+![MLflow](https://img.shields.io/badge/MLflow-0194E2)
+![License](https://img.shields.io/badge/License-MIT-lightgrey)
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
-![FastAPI](https://img.shields.io/badge/API-FastAPI-009688)
-![Streamlit](https://img.shields.io/badge/Dashboard-Streamlit-FF4B4B)
-![Power BI](https://img.shields.io/badge/BI-Power%20BI-F2C811)
-![PostgreSQL](https://img.shields.io/badge/DB-PostgreSQL%20%2B%20TimescaleDB-336791)
-![MLflow](https://img.shields.io/badge/MLOps-MLflow-0194E2)
+</div>
 
 ---
 
-## 1. Overview
+## Overview
 
 OpsIntel AI is an **analytics and business intelligence platform for manufacturing**. It analyzes what machines have already produced (production, quality, energy, supply chain and OT security data) and turns it into decisions for plant managers, quality analysts, energy managers and supply chain teams.
 
-It is **not** a real-time machine monitoring system. It is the BI layer that sits above the factory floor: "what happened yesterday, why, and what should we do next".
+It is **not** a real-time machine monitoring system. It is the BI layer above the factory floor: what happened yesterday, why, and what to do next.
 
-**Data note:** all factory data is **simulated** with a configurable Python generator (`data_generator/`). No real company data is used.
+| At a glance | |
+|---|---|
+| Data | 32,400 simulated records, 5 plants |
+| Database | PostgreSQL + TimescaleDB star schema (Docker) |
+| Dashboards | Streamlit analyst dashboard (6 pages) and Power BI executive report |
+| ML | Isolation Forest, Prophet, ARIMA, XGBoost, SHAP |
+| GenAI | Minerva AI copilot (Gemini) |
 
----
+> **Data note:** all factory data is simulated by a configurable Python generator (`data_generator/`). No real company data is used.
 
-## 2. Problem Statement
-
-Factories generate large volumes of data every shift, yet decisions are still often made from end-of-shift Excel sheets and disconnected systems. This project addresses five gaps:
+### Gaps addressed
 
 | Gap | What the platform provides |
 |---|---|
-| OEE blindness | Unified OEE engine with Availability, Performance and Quality decomposition across plants, lines and shifts |
+| OEE blindness | OEE engine with Availability, Performance and Quality breakdown across plants, lines and shifts |
 | Fragmented quality data | First-pass yield, defect Pareto and Cost of Poor Quality (COPQ) in INR |
 | Hidden energy waste | Energy per unit, OEE per kWh and energy anomaly detection |
 | Supply chain opacity | Supplier scorecards, inventory and stock-out risk analytics |
 | OT security blindness | Asset cyber-risk scoring and correlation of security events with OEE losses |
 
-A GenAI copilot (**PlantGPT**) answers natural-language questions on top of this data, and PDF reports are generated automatically.
+---
+
+## Key Features
+
+| Area | What it does |
+|---|---|
+| OEE and production | OEE per machine, line and plant; multi-plant and shift benchmarking; downtime by reason code; trends |
+| Quality | FPY by SKU, line and shift; defect Pareto; COPQ (scrap + rework) with defect attribution |
+| Lean KPIs | Takt time vs cycle time, Little's Law (WIP), SMED changeover analysis |
+| Energy and utility | Energy intensity per unit, OEE per kWh, energy anomaly detection, energy and demand forecasting |
+| Supply chain | Supplier scorecard, inventory and material availability, demand forecasting |
+| Shift and workforce | Shift productivity comparison using anonymized team codes (no individual identification) |
+| OT security | Asset risk scoring from firmware age, network exposure and criticality; security events vs OEE Availability |
+| SQL analytics | Window functions and CTEs on a star schema (production fact; plant, machine, SKU, shift, date dimensions) in `sql_analytics/queries.sql` |
+| Machine learning | Isolation Forest vs Z-score, Prophet vs ARIMA (RMSE, MAE, MAPE), XGBoost forecasting, SHAP, MLflow |
+| GenAI copilot | Minerva AI answers natural-language questions using data from the platform's database (Gemini; prompts in `genai/prompt_templates.py`) |
+| Dashboards and reports | Streamlit analyst dashboard, Power BI executive dashboard with DAX measures, automated weekly PDF reports |
 
 ---
 
-## 3. Key Features
+## Screenshots
 
-### OEE and Production Intelligence
-- OEE per machine, line and plant: `OEE = Availability x Performance x Quality`
-- Multi-plant benchmarking and shift-wise comparison
-- Downtime tracking by reason code
-- Historical OEE trends
+| Operations Overview | Production Intelligence |
+|---|---|
+| ![Operations Overview](docs/screenshots/01_operations_overview.png) | ![Production Intelligence](docs/screenshots/02_production_intelligence.png) |
 
-### Quality Intelligence
-- First-pass yield (FPY) by SKU, line and shift
-- Defect Pareto analysis
-- Cost of Poor Quality: scrap cost plus rework cost, with defect-type attribution
-- Methodology documented in `notebooks/04_copq_methodology.ipynb`
+| Quality Intelligence | Energy and Supply Chain |
+|---|---|
+| ![Quality Intelligence](docs/screenshots/03_quality_intelligence.png) | ![Energy and Supply Chain](docs/screenshots/04_energy_supplychain.png) |
 
-### Lean KPIs
-- Takt time vs cycle time
-- Little's Law (WIP)
-- SMED changeover analysis
-- Methodology documented in `notebooks/05_lean_kpi_computation.ipynb`
+| Security Center | Minerva AI Assistant |
+|---|---|
+| ![Security Center](docs/screenshots/05_security_center.png) | ![Minerva AI](docs/screenshots/06_genai_assistant.png) |
 
-### Energy and Utility Analytics
-- Energy consumption and energy intensity per unit
-- OEE per kWh
-- Energy anomaly detection
-- Energy and demand forecasting
+**Power BI Executive Dashboard**
 
-### Supply Chain Analytics
-- Supplier performance scorecard
-- Inventory and material availability analysis
-- Demand forecasting
-
-### Shift and Workforce Analytics
-- Shift productivity comparison
-- Anonymized team-level performance (no individual-level identification)
-
-### OT Security Analytics
-- Asset risk scoring from firmware age, network exposure and criticality
-- Security event analysis correlated with OEE Availability
-- Methodology documented in `notebooks/06_ot_risk_scoring.ipynb`
-
-### Machine Learning
-- **Anomaly detection:** Isolation Forest compared with a Z-score baseline (`notebooks/01_anomaly_detection_benchmark.ipynb`)
-- **Forecasting:** Prophet compared with ARIMA, evaluated with RMSE, MAE and MAPE (`notebooks/02_forecasting_benchmark.ipynb`)
-- **Demand and energy forecasting** with XGBoost
-- **Explainability** with SHAP
-- **Experiment tracking** with MLflow
-
-### SQL Analytics
-- Analytical queries using window functions and CTEs on the manufacturing database
-- Query showcase in `notebooks/03_sql_analytics_showcase.ipynb`
-- Queries stored in `sql_analytics/queries.sql`
-
-### GenAI Copilot (PlantGPT)
-- Natural-language questions about plant performance, answered from live database data
-- Built with Gemini; prompts are managed in `genai/prompt_templates.py`
-- Available as a view inside the Streamlit dashboard
-
-### Dashboards and Reports
-- **Streamlit** analyst dashboard (OEE, Quality, Energy and Supply Chain, Security and Shift, PlantGPT)
-- **Power BI** executive dashboard (`powerbi/opsintel_dashboard.pbix`)
-- **PDF reports** generated with Python (`reports/`)
+![Power BI Dashboard](docs/screenshots/07_powerbi.png)
 
 ---
 
-## 4. System Architecture
+## Architecture
 
 ```
  Synthetic factory data (Python simulator, YAML config)
-                    |
-                    v
+                    │
+                    ▼
       PostgreSQL + TimescaleDB (Docker)
-                    |
-        +-----------+-----------------------------+
-        |                                         |
-        v                                         v
- SQL analytics layer                      ML models (scikit-learn,
- (queries.sql, query_runner.py)           XGBoost, Prophet, ARIMA, SHAP)
-        |                                         |
-        +--------------------+--------------------+
-                             v
-                  FastAPI REST layer (api/)
-                             |
-     +-----------+-----------+------------+-------------+
-     v           v                        v             v
- Streamlit   Power BI               PlantGPT (Gemini)  PDF reports
- dashboard   executive view         natural-language   (ReportLab-style
-                                    copilot            generation)
+                    │
+        ┌───────────┴───────────┐
+        ▼                       ▼
+ SQL analytics layer      ML models (scikit-learn, XGBoost,
+ (queries.sql)            Prophet, ARIMA, SHAP)
+        └───────────┬───────────┘
+                    ▼
+         FastAPI REST layer (api/)
+                    │
+     ┌──────────┬───┴──────┬───────────┐
+     ▼          ▼          ▼           ▼
+ Streamlit   Power BI   Minerva AI   PDF reports
+ dashboard   executive  (Gemini)
 ```
 
 ---
 
-## 5. Tech Stack
+## Methodology
 
-| Area | Tools |
+| Component | Approach |
 |---|---|
-| Language | Python |
-| Data processing | Pandas, NumPy |
-| Database | PostgreSQL + TimescaleDB, run via Docker Compose |
-| Backend API | FastAPI |
-| Dashboards | Streamlit, Plotly, Power BI Desktop |
-| Machine learning | scikit-learn (Isolation Forest), XGBoost, Prophet, statsmodels (ARIMA) |
+| Anomaly detection | Isolation Forest benchmarked against a Z-score baseline |
+| Forecasting | Prophet vs ARIMA, evaluated with RMSE, MAE and MAPE |
+| Demand and energy | XGBoost regression |
 | Explainability | SHAP |
 | Experiment tracking | MLflow |
-| GenAI | Gemini API |
-| Reporting | Python PDF generation |
-| Testing | pytest |
-| Notebooks | Jupyter |
 
----
-
-## 6. Project Structure
-
-```
-opsintel-ai/
-|-- api/                      FastAPI application
-|   |-- main.py
-|   `-- routers/              energy, lean_kpi, oee, quality, security, shift, supply_chain
-|-- config/
-|   `-- config.yaml
-|-- dashboard/                Streamlit app
-|   |-- app.py
-|   |-- utils.py
-|   `-- views/                oee, quality, energy_supply, security_shift, plantgpt
-|-- data_generator/
-|   |-- factory_config.yaml   Simulation parameters
-|   `-- simulate_factory.py   Synthetic data generator
-|-- database/
-|   |-- schema.sql
-|   |-- db_connection.py
-|   `-- load_data.py
-|-- genai/
-|   |-- plantgpt.py
-|   `-- prompt_templates.py
-|-- ml_models/
-|   |-- anomaly_detection.py
-|   |-- forecasting_prophet_arima.py
-|   |-- demand_energy_forecasting.py
-|   |-- shap_explainability.py
-|   `-- train_models.py
-|-- notebooks/                6 Jupyter notebooks (see section 8)
-|-- powerbi/
-|   |-- opsintel_dashboard.pbix
-|   `-- README.md
-|-- reports/
-|   |-- generate_pdf.py
-|   `-- output/               Sample weekly plant PDF reports
-|-- sql_analytics/
-|   |-- queries.sql
-|   `-- query_runner.py
-|-- tests/
-|   `-- test_kpi_formulas.py
-|-- docker-compose.yml
-|-- requirements.txt
-`-- .env.example
-```
-
----
-
-## 7. Getting Started
-
-### Prerequisites
-- Python 3.10 or higher
-- Docker Desktop (for PostgreSQL + TimescaleDB)
-- Git
-- A free Gemini API key (only needed for PlantGPT)
-- Power BI Desktop (Windows only, only to open the `.pbix`)
-
-### Step 1: Clone and set up the environment
-
-```bash
-git clone https://github.com/YOUR_USERNAME/OpsIntel-AI.git
-cd OpsIntel-AI
-
-python -m venv .venv
-
-# Windows
-.venv\Scripts\activate
-# macOS / Linux
-source .venv/bin/activate
-
-pip install -r requirements.txt
-```
-
-### Step 2: Configure environment variables
-
-Copy `.env.example` to `.env` and fill in your own values (database credentials, Gemini API key).
-
-```bash
-# Windows
-copy .env.example .env
-# macOS / Linux
-cp .env.example .env
-```
-
-`.env` is git-ignored. Never commit real keys.
-
-### Step 3: Start the database
-
-```bash
-docker compose up -d
-```
-
-### Step 4: Generate the data and load it into the database
-
-```bash
-python data_generator/simulate_factory.py
-python database/load_data.py
-```
-
-Run `load_data.py` on an empty database. To reload, reset the tables first to avoid duplicate rows.
-
-### Step 5: (Optional) Train and track the ML models
-
-```bash
-python ml_models/train_models.py
-mlflow ui
-```
-
-MLflow opens at http://127.0.0.1:5000.
-
-### Step 6: Start the API
-
-```bash
-uvicorn api.main:app --reload
-```
-
-Interactive API docs: http://127.0.0.1:8000/docs
-
-### Step 7: Start the Streamlit dashboard
-
-```bash
-python -m streamlit run dashboard/app.py
-```
-
-### Step 8: (Optional) Generate PDF reports and run tests
-
-```bash
-python reports/generate_pdf.py
-pytest
-```
-python start_opsintel.py
----
-
-## 8. Notebooks
-
-| Notebook | Topic |
-|---|---|
-| `01_anomaly_detection_benchmark.ipynb` | Isolation Forest vs Z-score |
-| `02_forecasting_benchmark.ipynb` | Prophet vs ARIMA (RMSE, MAE, MAPE) |
-| `03_sql_analytics_showcase.ipynb` | Window function and CTE queries with business interpretation |
-| `04_copq_methodology.ipynb` | Cost of Poor Quality calculation |
-| `05_lean_kpi_computation.ipynb` | Takt time, Little's Law, SMED |
-| `06_ot_risk_scoring.ipynb` | OT asset cyber-risk scoring |
-
----
-
-## 9. Key Formulas
+**KPI definitions**
 
 | Metric | Formula |
 |---|---|
 | Availability | Run time / Planned production time |
 | Performance | Actual output rate / Ideal output rate |
 | Quality | Good units / Total units |
-| OEE | Availability x Performance x Quality |
+| OEE | Availability × Performance × Quality |
 | First-pass yield | Good units on first inspection / Total units |
 | COPQ | Scrap cost + Rework cost |
 | Takt time | Available production time / Customer demand |
-| WIP (Little's Law) | Throughput rate x Average lead time |
+| WIP (Little's Law) | Throughput rate × Average lead time |
 | OEE per kWh | Good units produced / kWh consumed |
+
+**Design decisions**
+- Machine IDs repeat across plants, so analytics use a composite key (plant, line, machine) to avoid incorrect joins.
+- Shift teams are anonymized; no individual operators are identified.
+- The platform analyzes historical production data only, by design.
 
 ---
 
-## 10. Screenshots
+## Tech Stack
 
-Add your screenshots to `docs/screenshots/` and reference them here, for example:
+| Area | Tools |
+|---|---|
+| Language | Python |
+| Data processing | Pandas, NumPy |
+| Database | PostgreSQL + TimescaleDB (Docker Compose) |
+| Backend API | FastAPI |
+| Dashboards | Streamlit, Plotly, Power BI Desktop |
+| Machine learning | scikit-learn, XGBoost, Prophet, statsmodels |
+| Explainability and tracking | SHAP, MLflow |
+| GenAI | Gemini API |
+| Testing | pytest |
 
-```markdown
-![OEE Dashboard](docs/screenshots/oee_dashboard.png)
-![Quality and COPQ](docs/screenshots/quality_copq.png)
-![PlantGPT](docs/screenshots/plantgpt.png)
-![Power BI](docs/screenshots/powerbi_dashboard.png)
+---
+
+## Project Structure
+
+```
+OpsIntel-AI/
+├── api/                        FastAPI application
+│   ├── main.py
+│   └── routers/                energy, lean_kpi, oee, quality, security, shift, supply_chain
+├── assets/                     Logo
+├── config/config.yaml
+├── dashboard/                  Streamlit app (6 pages)
+│   ├── app.py                  Home page: Operations Overview
+│   ├── utils.py
+│   └── views/                  oee, quality, energy_supply, security_shift, minerva
+├── data_generator/
+│   ├── factory_config.yaml     Simulation parameters
+│   └── simulate_factory.py     Synthetic data generator
+├── database/
+│   ├── schema.sql
+│   ├── db_connection.py
+│   └── load_data.py
+├── docs/screenshots/           README screenshots
+├── genai/
+│   ├── minerva.py              Minerva AI logic
+│   └── prompt_templates.py
+├── ml_models/
+│   ├── anomaly_detection.py
+│   ├── forecasting_prophet_arima.py
+│   ├── demand_energy_forecasting.py
+│   ├── shap_explainability.py
+│   └── train_models.py
+├── notebooks/                  6 Jupyter notebooks
+├── powerbi/
+│   ├── opsintel_dashboard.pbix
+│   └── README.md
+├── reports/
+│   ├── generate_pdf.py
+│   └── output/                 Sample weekly plant PDF reports
+├── sql_analytics/
+│   ├── queries.sql
+│   └── query_runner.py
+├── tests/test_kpi_formulas.py
+├── docker-compose.yml
+├── LICENSE
+├── requirements.txt
+├── start_opsintel.py           Launcher script
+└── .env.example
 ```
 
 ---
 
-## 11. Design Notes
+## Getting Started
 
-- Machine IDs are not unique across the whole factory, so analytics use a composite key (plant, line, machine) to avoid incorrect joins.
-- Data is simulated, so insights show the **methodology**, not real plant results.
-- Anonymized shift-team codes are used instead of individual operator identities.
-- The platform is deliberately separate from real-time monitoring. It analyzes historical production data only.
+**Prerequisites:** Python 3.10+, Docker Desktop, Git. A free Gemini API key is needed only for Minerva AI. Power BI Desktop (Windows) is needed only to open the `.pbix`.
+
+**1. Clone and set up**
+
+```bash
+git clone https://github.com/AnujPatil02/OpsIntel-AI.git
+cd OpsIntel-AI
+python -m venv .venv
+.venv\Scripts\activate          # Windows
+# source .venv/bin/activate     # macOS / Linux
+
+pip install -r requirements.txt
+```
+
+**2. Configure environment.** Copy `.env.example` to `.env` and add your database credentials and Gemini API key. `.env` is git-ignored; never commit real keys.
+
+```bash
+copy .env.example .env         # Windows
+# cp .env.example .env         # macOS / Linux
+```
+
+**3. Start the database**
+
+```bash
+docker compose up -d
+```
+
+**4. Generate data and load it.** Run `load_data.py` on an empty database; reset the tables before reloading to avoid duplicate rows.
+
+```bash
+python data_generator/simulate_factory.py
+python database/load_data.py
+```
+
+**5. (Optional) Train and track models**
+
+```bash
+python ml_models/train_models.py
+mlflow ui --port 5001           # http://127.0.0.1:5001
+```
+
+**6. Start the API and dashboard** (separate terminals)
+
+```bash
+uvicorn api.main:app --reload                 # http://127.0.0.1:8000/docs
+python -m streamlit run dashboard/app.py      # http://localhost:8501
+```
+
+**7. (Optional) Reports and tests**
+
+```bash
+python reports/generate_pdf.py
+pytest
+```
+
+**Launcher:** `python start_opsintel.py`
+
+### Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| Dashboard shows 0 or empty values | The database container is not running or no data is loaded. Run `docker compose ps`, then confirm `production_records` has 32,400 rows. |
+| Port 5000 already in use (MLflow) | Run `mlflow ui --port 5001`. Another container or service may already use 5000. |
+| Duplicate rows after reloading | Reset the tables before running `load_data.py` again. |
 
 ---
 
-## 12. Limitations
+## Limitations
 
 - Synthetic data only; model accuracy on real plant data is not claimed.
-- Single-machine local deployment; no cloud deployment or authentication layer.
-- PlantGPT depends on the Gemini API and its free-tier limits.
+- Single-machine local deployment; no cloud hosting or authentication layer.
+- Minerva AI depends on the Gemini API and its free-tier limits.
 
 ---
 
-## 13. Skills Demonstrated
+## Skills Demonstrated
 
-- Analytical SQL (window functions, CTEs) on a manufacturing schema
-- Manufacturing domain KPIs: OEE, FPY, COPQ, Takt time, Little's Law, SMED
-- Anomaly detection and time-series forecasting with benchmarked comparisons
+- Dimensional modelling: star schema in PostgreSQL/TimescaleDB for 32,400 records
+- Analytical SQL with window functions and CTEs
+- Manufacturing KPIs: OEE, FPY, COPQ, Takt time, Little's Law, SMED
+- BI dashboards in Power BI (DAX measures) and Streamlit from the same data
+- Anomaly detection and forecasting with benchmarked baselines (Isolation Forest vs Z-score, Prophet vs ARIMA)
 - Explainable ML (SHAP) and experiment tracking (MLflow)
-- REST API design with FastAPI
-- Dashboarding in both Streamlit and Power BI
-- LLM integration for natural-language analytics and automated reporting
-- Unit testing of KPI formulas
+- REST API design (FastAPI) and LLM integration for natural-language analytics
+- Unit testing of KPI formulas with pytest
 
 ---
 
-## 14. Author
+## License
 
-**Anuj**
-Final-year Computer Science Engineering student, India
-Focus: Industry 4.0, smart manufacturing analytics, data analytics and AI
-
-- GitHub: https://github.com/YOUR_USERNAME
-- LinkedIn: https://www.linkedin.com/in/YOUR_PROFILE
-- Email: your_email@example.com
+MIT
 
 ---
 
-## 15. License
+## Author
 
-Add a license of your choice (for example MIT) via **Add file > Create new file > LICENSE** on GitHub.
+**Anuj Patil**
+Final-year B.E. Computer Science Engineering (IoT and Cybersecurity), University of Mumbai
+
+[GitHub](https://github.com/AnujPatil02) · [LinkedIn](https://www.linkedin.com/in/anuj-patil-094396450/)
