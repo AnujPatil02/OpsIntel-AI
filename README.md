@@ -3,7 +3,7 @@
 <img src="assets/logo.png" alt="OpsIntel AI logo" width="120"/>
 
 # OpsIntel AI
-### Manufacturing Operations Intelligence Platform
+### Manufacturing Analytics Dashboard and OEE Intelligence
 
 *OEE Analytics · Quality Intelligence · Energy and Utility · Supply Chain · OT Security Analytics · GenAI Copilot*
 
@@ -37,7 +37,7 @@ It is **not** a real-time machine monitoring system. It is the BI layer above th
 
 ### Gaps addressed
 
-| Gap | What the platform provides |
+| Gap | What it provides |
 |---|---|
 | OEE blindness | OEE engine with Availability, Performance and Quality breakdown across plants, lines and shifts |
 | Fragmented quality data | First-pass yield, defect Pareto and Cost of Poor Quality (COPQ) in INR |
